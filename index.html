@@ -1,45 +1,728 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="रोशन कुमार श्रेष्ठ — नेपाली कांग्रेस गण्डकी प्रदेश कार्यसमिति सदस्य पदका उम्मेदवार।">
+    <meta name="theme-color" content="#16482d">
+
+    <title>रोशन कुमार श्रेष्ठ | उम्मेदवार परिचय</title>
 
     <style>
+        :root {
+            --green: #16482d;
+            --dark: #15382a;
+            --muted: #51645b;
+            --red: #ad272c;
+            --cream: #f9f5ed;
+            --white: #ffffff;
+            --line: #dce5dc;
+            --soft: #f1f6f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-            color: #333;
-            background-color: #f8f9fa;
+            margin: 0;
+            background: var(--cream);
+            color: var(--dark);
+            font-family: 'Noto Sans Devanagari',
+                'Kohinoor Devanagari', 'Mangal', Arial, sans-serif;
+            line-height: 1.8;
+            overflow-wrap: break-word;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--red);
+            outline-offset: 4px;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        header {
+            background: var(--green);
+            color: white;
+            border-bottom: 5px solid var(--red);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 750;
+            letter-spacing: .01em;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-size: .91rem;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero section */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.12fr .88fr;
+            align-items: center;
+            gap: 58px;
+            padding: 60px 0 54px;
+        }
+
+        .eyebrow {
+            font-size: .9rem;
+            font-weight: 650;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
         }
 
         h1 {
-            color: #2457a7;
+            font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+            line-height: 1.28;
+            letter-spacing: -.03em;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.12rem;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin: 0 0 14px;
+        }
+
+        .position {
+            font-size: clamp(1.05rem, 2.3vw, 1.38rem);
+            font-weight: 650;
+            line-height: 1.55;
+            margin: 18px 0;
+            color: var(--dark);
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 580px;
+        }
+
+        .factline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 28px;
+        }
+
+        .factline span {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            font-size: .92rem;
+            padding: 7px 12px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: 650;
+            text-decoration: none;
+            line-height: 1.45;
+            border: 1px solid var(--green);
+        }
+
+        .primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .secondary {
+            color: var(--green);
+            background: transparent;
+        }
+
+        .btn:hover {
+            filter: brightness(.9);
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        .hero-img {
+            display: block;
+            width: 100%;
+            max-width: 440px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px #23382b26;
+            height: auto;
+        }
+
+        /* Candidate profile */
+
+        .section {
+            padding: 48px 0;
+        }
+
+        .white {
+            background: white;
+            border-block: 1px solid var(--line);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .bio p {
+            color: var(--muted);
+            max-width: 800px;
+        }
+
+        .info {
+            padding: 24px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+        }
+
+        .info dl {
+            margin: 0;
+        }
+
+        .info dl div {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .info dl div:last-child {
+            border: 0;
+            padding-bottom: 0;
+        }
+
+        .info dt {
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        .info dd {
+            margin: 2px 0 0;
+            font-weight: 650;
+        }
+
+        /* Social development */
+
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .priority {
+            padding: 23px 22px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            border-top: 3px solid var(--green);
+        }
+
+        .priority p {
+            font-size: .95rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: var(--green);
+            color: white;
+            padding: 38px 0;
+        }
+
+        .contact-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .contact p {
+            margin: 0;
+            color: #e2eee4;
+        }
+
+        .contact p a[href^="tel:"] {
+            text-decoration: none;
+        }
+
+        .contact .btn {
+            background: white;
+            color: var(--green);
+            border-color: white;
+        }
+
+        .contact .secondary {
+            background: transparent;
+            color: white;
+        }
+
+        .footer {
+            font-size: .83rem;
+            color: var(--muted);
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        section[id] {
+            scroll-margin-top: 12px;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 820px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 36px 0;
+            }
+
+            .hero-img {
+                max-width: 460px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .priority-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-copy {
+                max-width: 680px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .wrap {
+                width: calc(100% - 30px);
+            }
+
+            .topbar {
+                gap: 7px;
+                padding: 12px 0;
+            }
+
+            .brand {
+                width: 100%;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 28px 0 34px;
+            }
+
+            .hero-img {
+                max-width: 100%;
+            }
+
+            .section {
+                padding: 35px 0;
+            }
+
+            .priority-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .priority {
+                padding: 18px;
+            }
+
+            .btn {
+                padding: 11px 15px;
+            }
+
+            .contact {
+                padding: 28px 0;
+            }
+
+            .footer {
+                gap: 10px;
+            }
+
+            .info {
+                padding: 18px;
+            }
+        }
+
+        @media print {
+
+            header, nav, .buttons, .contact .buttons {
+                display: none;
+            }
+
+            .hero {
+                padding: 12px 0;
+            }
+
+            .section {
+                padding: 24px 0;
+            }
+
+            .priority {
+                break-inside: avoid;
+            }
+
+            .hero-img {
+                max-width: 280px;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
+
 <body>
 
+    <!-- Navigation -->
+
     <header>
-        <h1>Welcome to My Web Page</h1>
+        <div class="wrap topbar">
+
+            <a href="#home" class="brand">
+                रोशन कुमार श्रेष्ठ
+            </a>
+
+            <nav aria-label="मुख्य नेभिगेसन">
+                <a href="#profile">परिचय</a>
+                <a href="#priorities">सामाजिक विकास</a>
+                <a href="#contact">सम्पर्क</a>
+            </nav>
+
+        </div>
     </header>
 
-    <main>
-        <p>This is a simple HTML page with some sample text content.</p>
+    <main id="home">
 
-        <h2>About This Page</h2>
-        <p>
-            You can use this boilerplate as a starting point
-            for your next web project.
-        </p>
+        <!-- Hero Section -->
+
+        <section class="wrap hero" aria-labelledby="name">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    नेपाली कांग्रेस गण्डकी प्रदेश
+                </p>
+
+                <h1 id="name">रोशन कुमार श्रेष्ठ</h1>
+
+                <p class="position">
+                    समाजसेवी तथा प्रदेश कार्यसमिति सदस्य पदका उम्मेदवार
+                    <br>
+                    (भूगोलतर्फबाट गोरखा जिल्ला)
+                </p>
+
+                <p class="intro">
+                    सामाजिक सेवा, स्थानीय विकास र जनसरोकारका विषयलाई
+                    केन्द्रमा राखेर गोरखा जिल्लाबाट नेपाली कांग्रेस
+                    गण्डकी प्रदेशको कार्यसमिति सदस्य पदमा उम्मेदवारी।
+                </p>
+
+                <div class="factline">
+                    <span>दोस्रो प्रदेश अधिवेशन २०८३</span>
+                    <span>पुस १९ र २० गते</span>
+                </div>
+
+                <div class="buttons">
+                    <a class="btn primary" href="#profile">
+                        उम्मेदवार परिचय
+                    </a>
+
+                    <a class="btn secondary"
+                       href="https://www.facebook.com/roshan.shrestha.133386"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        फेसबुक प्रोफाइल
+                    </a>
+                </div>
+
+            </div>
+
+            <figure>
+                <img
+                    class="hero-img"
+                    src="roshan-profile.png"
+                    alt="रोशन कुमार श्रेष्ठको उम्मेदवार परिचय ग्राफिक"
+                    width="1122"
+                    height="1402">
+            </figure>
+
+        </section>
+
+        <!-- Candidate Profile -->
+
+        <section class="section white" id="profile">
+
+            <div class="wrap content-grid">
+
+                <article class="bio">
+
+                    <h2>उम्मेदवार परिचय</h2>
+
+                    <p>
+                        रोशन कुमार श्रेष्ठ गोरखा जिल्लाबाट नेपाली कांग्रेस
+                        गण्डकी प्रदेश कार्यसमिति सदस्य पदका उम्मेदवार हुन्।
+                        समाजसेवीका रूपमा परिचित श्रेष्ठको उम्मेदवारी
+                        भूगोलतर्फबाट गोरखा जिल्लाको प्रतिनिधित्वका लागि
+                        रहेको छ।
+                    </p>
+
+                    <p>
+                        स्थानीय समुदायको आवश्यकता, शिक्षा र स्वास्थ्यमा पहुँच,
+                        युवा सहभागिता, रोजगारी तथा सामाजिक एकता गोरखाको
+                        विकाससँग जोडिएका महत्वपूर्ण विषय हुन्। स्थानीय
+                        समस्यालाई सम्बोधन गर्न जनप्रतिनिधि, पार्टी संगठन,
+                        युवा र समुदायबीच संवाद तथा समन्वय आवश्यक छ।
+                    </p>
+
+                </article>
+
+                <aside class="info" aria-label="उम्मेदवारी विवरण">
+
+                    <h3>उम्मेदवारी विवरण</h3>
+
+                    <dl>
+
+                        <div>
+                            <dt>नाम</dt>
+                            <dd>रोशन कुमार श्रेष्ठ</dd>
+                        </div>
+
+                        <div>
+                            <dt>राजनीतिक दल</dt>
+                            <dd>नेपाली कांग्रेस</dd>
+                        </div>
+
+                        <div>
+                            <dt>उम्मेदवारी पद</dt>
+                            <dd>गण्डकी प्रदेश कार्यसमिति सदस्य</dd>
+                        </div>
+
+                        <div>
+                            <dt>प्रतिनिधित्व</dt>
+                            <dd>(भूगोलतर्फबाट गोरखा जिल्ला)</dd>
+                        </div>
+
+                        <div>
+                            <dt>अधिवेशन</dt>
+                            <dd>दोस्रो प्रदेश अधिवेशन, २०८३</dd>
+                        </div>
+
+                        <div>
+                            <dt>निर्वाचन मिति</dt>
+                            <dd>पुस १९ र २० गते</dd>
+                        </div>
+
+                    </dl>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- Social Development -->
+
+        <section class="section" id="priorities">
+
+            <div class="wrap">
+
+                <h2>स्थानीय विकास र सामाजिक सरोकार</h2>
+
+                <div class="priority-grid">
+
+                    <article class="priority">
+                        <h3>सडक तथा यातायात</h3>
+                        <p>
+                            गाउँ र बस्तीलाई सुरक्षित तथा भरपर्दो सडक
+                            सञ्जालसँग जोड्ने र विद्यमान सडकको स्तर
+                            सुधार गर्ने विषय।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>शिक्षा</h3>
+                        <p>
+                            गुणस्तरीय शिक्षा, आवश्यक शैक्षिक सामग्री,
+                            प्रविधि र सबै बालबालिकाका लागि समान अवसर।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>स्वास्थ्य सेवा</h3>
+                        <p>
+                            स्थानीय स्तरमै आधारभूत स्वास्थ्य सेवा,
+                            औषधि र आकस्मिक उपचारमा सहज पहुँच।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>युवा, रोजगारी तथा कृषि</h3>
+                        <p>
+                            स्थानीय उद्यमशीलता, कृषि, पशुपालन,
+                            सीप विकास र रोजगारीका अवसर विस्तार।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>खानेपानी तथा सरसफाइ</h3>
+                        <p>
+                            स्वच्छ खानेपानी, सरसफाइ, व्यवस्थित ढल
+                            निकास र स्वस्थ वातावरण।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>संस्कृति र सामाजिक एकता</h3>
+                        <p>
+                            स्थानीय भाषा, कला, परम्परा, सम्पदा
+                            र सामाजिक सद्भावको संरक्षण।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>खेलकुद तथा युवा विकास</h3>
+                        <p>
+                            खेलकुद पूर्वाधार, पुस्तकालय, सीपमूलक
+                            तालिम र युवाको सक्रिय सहभागिता।
+                        </p>
+                    </article>
+
+                    <article class="priority">
+                        <h3>संगठन र सार्वजनिक जवाफदेहिता</h3>
+                        <p>
+                            पार्टीभित्र संवाद, आन्तरिक लोकतन्त्र,
+                            पारदर्शिता तथा युवाको सहभागिताका
+                            विषयमा छलफल।
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact Section -->
+
+        <section class="contact" id="contact">
+
+            <div class="wrap contact-inner">
+
+                <div>
+
+                    <h2>सम्पर्क</h2>
+
+                    <p>रोशन कुमार श्रेष्ठ</p>
+                    <p>गोरखा, गण्डकी प्रदेश</p>
+
+                    <p>
+                        <a href="tel:+9779851042103" lang="en">
+                            9851042103
+                        </a>
+                    </p>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a class="btn" href="tel:+9779851042103">
+                        फोन गर्नुहोस्
+                    </a>
+
+                    <a class="btn secondary"
+                       href="https://www.facebook.com/roshan.shrestha.133386"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        फेसबुक
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <hr>
-        <p>&copy; 2026 My Web Page. All rights reserved.</p>
+    <!-- Footer -->
+
+    <footer class="wrap footer">
+        <span>रोशन कुमार श्रेष्ठ — उम्मेदवार परिचय</span>
+        <span>नेपाली कांग्रेस गण्डकी प्रदेश | २०८३</span>
     </footer>
 
 </body>
